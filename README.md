@@ -58,3 +58,9 @@ Everything for a person goes in `output/<name>/` (next to the .exe when using th
 | `static/` | the web page: scan screen, face tracking and 3D viewer (MediaPipe bundled) |
 | `Start Generate 3D Mesh App.bat` / `Web.bat` | Windows launchers (set up `.venv` on first run) |
 | `requirements.txt` | Python dependencies |
+
+## Building from source
+
+Run **`build.bat`** (double-click it, or run it from a command prompt in this folder). It needs Python 3.11 or newer on the PATH; it sets up a local `.venv`, installs the requirements and PyInstaller, and builds `dist\Generate 3D Face Mesh.exe`.
+
+Releases are made the same way: the GitHub **Release** workflow (`.github/workflows/release.yml`, run from the Actions tab with a version such as `v1.2.3`) runs `build.bat`, then publishes `Generate-3D-Face-Mesh-vX.Y.Z-windows-x64.zip` holding the program, `README.md` and `app_image.jpg`.
