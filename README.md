@@ -72,3 +72,9 @@ Licensed under the **GNU General Public License v3.0** (GPL-3.0). Free to use an
 © 2026 Jeff Molofee
 
 The MediaPipe files in `static/vendor/mediapipe` are Google's (Apache-2.0) and keep their own license.
+
+## Support
+
+If you find this project useful, you can support my work on [Ko-fi](https://ko-fi.com/nehegl).
+
+[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/nehegl)
