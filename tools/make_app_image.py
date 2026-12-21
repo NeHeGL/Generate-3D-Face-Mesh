@@ -30,8 +30,12 @@ def edge() -> str:
 
 def main() -> None:
     os.chdir(ROOT)
-    os.environ["MESH_PORT"] = str(PORT)
-    srv = subprocess.Popen([sys.executable, "run.py", "web"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    # uvicorn directly, not run.py: run.py also opens a browser tab, which is left without a server once the capture is done
+    srv = subprocess.Popen(
+        [sys.executable, "-m", "uvicorn", "app.main:app", "--host", "127.0.0.1", "--port", str(PORT)],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
     try:
         for _ in range(80):
             try:
