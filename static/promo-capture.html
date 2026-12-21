@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Generate 3D Mesh</title>
+    <link rel="stylesheet" href="/static/styles.css?v=21" />
+    <style>
+      body { --ready: 0; }
+      body[data-ready="1"] { }
+      #scan-video-wrap img.promo-face {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transform: scaleX(-1);
+        display: block;
+      }
+      #acc-fill { width: 100% !important; }
+      .orbit-cell { background: hsl(120, 70%, 38%) !important; }
+      .orbit-cell.active::after { opacity: 1; }
+      #scan-done { opacity: 1; }
+      #scan-done:disabled { opacity: 1; pointer-events: none; }
+    </style>
+  </head>
+  <body class="cinematic">
+    <div class="app">
+      <header class="header">
+        <h1>Generate 3D Mesh</h1>
+        <p class="subtitle" id="phase-label"></p>
+      </header>
+      <main class="screen-root">
+        <section class="card face-scan-card orbit-card">
+          <div class="scan-head">
+            <h2>Face Scan</h2>
+            <p class="scan-hint" id="scan-hint">Excellent coverage.</p>
+          </div>
+          <div class="orbit-acc">
+            <div class="orbit-acc-bar"><div id="acc-fill"></div></div>
+            <span id="acc-text">Scan accuracy: 100% · skin mapped: 100% · colour consistency: 99%</span>
+          </div>
+          <div class="scan-cols">
+            <div class="scan-left">
+              <div class="orbit-pane">
+                <div class="scan-video-wrap orbit-video" id="scan-video-wrap">
+                  <img class="promo-face" id="promo-face" src="/static/promo/face.jpg" alt="" />
+                </div>
+                <p class="orbit-cap">Your camera</p>
+              </div>
+              <div class="orbit-grid" id="orbit-grid" aria-label="Pose coverage"></div>
+              <p class="orbit-legend">
+                <span class="lg red"></span> not captured &nbsp; <span class="lg yellow"></span> low quality &nbsp;
+                <span class="lg green"></span> good
+              </p>
+            </div>
+            <div class="scan-right">
+              <div class="scan-mid">
+                <div class="orbit-pane">
+                  <canvas id="orbit-model" class="orbit-model" width="480" height="480"></canvas>
+                  <p class="orbit-cap">Live mesh: your face as it is mapped</p>
+                </div>
+                <div class="scan-texts">
+                  <div class="scan-live scan-stats" id="scan-live"></div>
+                </div>
+              </div>
+              <p class="orbit-tip" id="scan-tip">This cell is at 100%.</p>
+              <div class="step-actions step-actions--row scan-buttons">
+                <button type="button" class="btn-ghost" id="scan-cancel">Cancel</button>
+                <button type="button" class="btn-primary" id="scan-done">Save</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer class="footer"><span id="status-hint"></span></footer>
+      <div class="credit"><span id="hw-mode"><button type="button" class="btn-ghost recenter-btn">Re-center</button></span><span id="credit-text">Jeff Molofee (NeHe) 2026</span></div>
+    </div>
+    <script type="module">
+      const YAWS = [-40, -30, -20, -10, 0, 10, 20, 30, 40];
+      const PITCHES = [16, 8, 0, -8, -16];
+      const grid = document.getElementById("orbit-grid");
+      let idx = 0;
+      PITCHES.forEach((_, r) => {
+        const row = document.createElement("div");
+        row.className = "orbit-cells";
+        YAWS.forEach((__, c) => {
+          const el = document.createElement("span");
+          el.className = "orbit-cell" + (r === 2 && c === 4 ? " active" : "");
+          row.appendChild(el);
+          idx++;
+        });
+        grid.appendChild(row);
+      });
+
+      const stats = [
+        ["Status", "face centred, hold still"],
+        ["Square", "row 3, column 5 (100% quality)"],
+        ["Head", "left 0° · up 0°"],
+        ["Your range", "sideways ±0° · up 1° · down 0°"],
+        ["Skin painted", "3058 patches (2127 colour-matched)"],
+        ["Face width", "209 px of a 1280×720 camera picture (200+ is plenty)"],
+        ["Steadiness", "100%"],
+        ["Centring", "94%"],
+        ["Skin tone", "in the natural range"],
+        ["Tip", "Photo quality is good"],
+      ];
+      document.getElementById("scan-live").innerHTML = stats
+        .map(([k, v]) => `<span class="k">${k}</span><span class="v">${v}</span>`)
+        .join("");
+
+      const WASM = "/static/vendor/mediapipe/wasm";
+      const MODEL = "/static/vendor/mediapipe/face_landmarker.task";
+      const canvas = document.getElementById("orbit-model");
+      const ctx = canvas.getContext("2d");
+      const img = document.getElementById("promo-face");
+
+      async function drawMesh() {
+        await img.decode();
+        const { FaceLandmarker, FilesetResolver } = await import("/static/vendor/mediapipe/vision_bundle.mjs");
+        const vision = await FilesetResolver.forVisionTasks(WASM);
+        const landmarker = await FaceLandmarker.createFromOptions(vision, {
+          baseOptions: { modelAssetPath: MODEL, delegate: "CPU" },
+          runningMode: "IMAGE",
+          numFaces: 1,
+        });
+        const det = landmarker.detect(img);
+        const lm = det.faceLandmarks?.[0];
+        if (!lm) throw new Error("no face landmarks");
+        const W = canvas.width;
+        const H = canvas.height;
+        ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = "#000";
+        ctx.fillRect(0, 0, W, H);
+        const ar = img.naturalWidth / img.naturalHeight;
+        let minX = 1e9, minY = 1e9, maxX = -1e9, maxY = -1e9;
+        for (const p of lm) {
+          minX = Math.min(minX, p.x * ar);
+          minY = Math.min(minY, p.y);
+          maxX = Math.max(maxX, p.x * ar);
+          maxY = Math.max(maxY, p.y);
+        }
+        const cx = (minX + maxX) / 2;
+        const cy = (minY + maxY) / 2;
+        const s = (0.88 * Math.min(W, H)) / Math.max(maxX - minX, maxY - minY, 0.01);
+        const pt = (p) => ({
+          x: W / 2 - (p.x * ar - cx) * s,
+          y: H / 2 + (p.y - cy) * s,
+        });
+        // clip to the face oval (its edges walked in order)
+        const next = new Map(FaceLandmarker.FACE_LANDMARKS_FACE_OVAL.map((e) => [e.start, e.end]));
+        const first = next.keys().next().value;
+        ctx.save();
+        ctx.beginPath();
+        let i = first;
+        do {
+          const p = pt(lm[i]);
+          ctx.lineTo(p.x, p.y);
+          i = next.get(i);
+        } while (i !== undefined && i !== first);
+        ctx.clip();
+        // same mirrored transform as pt(), so the photo lines up with the mesh
+        const k = s / img.naturalHeight;
+        ctx.setTransform(-k, 0, 0, k, W / 2 + cx * s, H / 2 - cy * s);
+        ctx.drawImage(img, 0, 0);
+        ctx.restore();
+        ctx.lineWidth = 0.75;
+        ctx.strokeStyle = "rgba(120, 220, 255, 0.55)";
+        for (const e of FaceLandmarker.FACE_LANDMARKS_TESSELATION) {
+          const a = pt(lm[e.start]);
+          const b = pt(lm[e.end]);
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        }
+        document.body.dataset.ready = "1";
+        window.__PROMO_READY__ = true;
+      }
+
+      img.addEventListener("load", () => drawMesh().catch(console.error));
+      if (img.complete) drawMesh().catch(console.error);
+    </script>
+  </body>
+</html>
