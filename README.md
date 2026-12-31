@@ -33,10 +33,6 @@ Look at the camera and move your head slowly around. The page tracks your face i
 - In-app 3D viewer
 - Separate profile for each person
 
-## Promo screenshot
-
-`python tools/make_app_image.py` rebuilds `app_image.jpg` (and copies to `nehe.me/generate-3d-face-mesh.jpg`). Needs Microsoft Edge; uses a photoreal promo portrait and real MediaPipe tessellation on the live-mesh pane.
-
 ## What's New
 
 ### v2.0.1

@@ -10,3 +10,8 @@ mesh-app.log
 .venv-unix/
 # the one build recipe used on every system
 !Generate 3D Face Mesh.spec
+
+# kept on this PC, not published
+/tools
+/static/promo
+/static/promo-capture.html
