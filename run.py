@@ -45,6 +45,21 @@ def _open() -> None:
         webbrowser.open(URL)
 
 
+def _stop_when_closed(server, pages: dict) -> None:
+    """End the server after the last page is closed. A reload reconnects well within the wait."""
+    started = time.monotonic()
+    while not server.should_exit:
+        time.sleep(1)
+        if pages["open"]:
+            continue
+        if pages["seen"]:
+            idle, limit = time.monotonic() - pages["last_closed"], 5
+        else:
+            idle, limit = time.monotonic() - started, 120  # no page ever opened
+        if idle > limit:
+            server.should_exit = True
+
+
 if __name__ == "__main__":
     # Started without a console (the .exe, or pythonw from the launcher): stdout/stderr are None, which breaks uvicorn's logging. Send them to a log
     # file next to the program instead, so an error is not lost silently.
@@ -59,6 +74,12 @@ if __name__ == "__main__":
     import uvicorn
 
     threading.Thread(target=_open, daemon=True).start()
-    from app.main import app
+    from app.main import PAGES, app
 
-    uvicorn.run(app, host="127.0.0.1", port=PORT, log_level="warning", log_config=None)
+    server = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=PORT, log_level="warning", log_config=None,
+                                           timeout_graceful_shutdown=3))
+    threading.Thread(target=_stop_when_closed, args=(server, PAGES), daemon=True).start()
+    try:
+        server.run()
+    except KeyboardInterrupt:
+        pass

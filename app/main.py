@@ -15,16 +15,18 @@ Saving a scan builds the whole mesh folder automatically.
 """
 from __future__ import annotations
 
+import asyncio
 import base64
 import json
 import re
 import shutil
 import sys
+import time
 from pathlib import Path
 from uuid import uuid4
 
-from fastapi import FastAPI
-from fastapi.responses import FileResponse, Response
+from fastapi import FastAPI, Request
+from fastapi.responses import FileResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
@@ -38,6 +40,27 @@ else:
     OUT = ROOT / "output"
 STATIC = ROOT / "static"
 app = FastAPI(title="Generate 3D Mesh")
+
+# The pages that are open now. run.py stops the server once the last one has closed.
+PAGES = {"open": 0, "seen": False, "last_closed": 0.0}
+
+
+@app.get("/api/alive")
+async def alive(request: Request) -> StreamingResponse:
+    """Every open page holds this connection, which the browser drops when the page is closed."""
+    async def stream():
+        PAGES["open"] += 1
+        PAGES["seen"] = True
+        try:
+            yield "retry: 1000\n\n"
+            while not await request.is_disconnected():
+                await asyncio.sleep(1)
+                yield ":\n\n"
+        finally:
+            PAGES["open"] -= 1
+            PAGES["last_closed"] = time.monotonic()
+
+    return StreamingResponse(stream(), media_type="text/event-stream", headers={"Cache-Control": "no-store"})
 
 
 def slug(name: str) -> str:

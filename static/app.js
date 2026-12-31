@@ -2,6 +2,9 @@ import { runFaceScan } from "/static/orbit-scan.js?v=25";
 import { showMesh } from "/static/viewer.js?v=31";
 import { startHeadTracking } from "/static/head-track.js?v=7";
 
+// Held open while this page is; the program stops once every page is closed.
+new EventSource("/api/alive");
+
 const root = document.getElementById("root");
 
 async function api(path, body) {

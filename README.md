@@ -39,7 +39,7 @@ python run.py          # own window
 python run.py web      # browser tab
 ```
 
-The app listens on `http://localhost:8780`.
+The app listens on `http://localhost:8780`. It stops by itself a few seconds after you close its window (or its last browser tab).
 
 ## Where your scans go
 
