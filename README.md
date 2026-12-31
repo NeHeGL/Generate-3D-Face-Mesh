@@ -26,6 +26,13 @@ Look at the camera and move your head slowly around. The page tracks your face i
 
 `python tools/make_app_image.py` rebuilds `app_image.jpg` (and copies to `nehe.me/generate-3d-face-mesh.jpg`). Needs Microsoft Edge; uses a photoreal promo portrait and real MediaPipe tessellation on the live-mesh pane.
 
+## What's New
+
+### v2.0.0
+
+- **Fixed:** the program no longer keeps running after its window or tab is closed.
+- **Added:** build scripts for Linux and macOS (only Windows has been tested thoroughly).
+
 ## Running it
 
 **Release (Windows):** download the zip from [Releases](../../releases), extract it and run `Generate 3D Face Mesh.exe`. No installation required.
