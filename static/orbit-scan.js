@@ -1693,7 +1693,8 @@ export async function runFaceScan(root, canonicalName, api) {
       try {
         await startCamera();
       } catch (err) {
-        hint.textContent = "Camera blocked or unavailable.";
+        const camera = ["NotAllowedError", "NotFoundError", "NotReadableError", "OverconstrainedError", "AbortError"].includes(err?.name);
+        hint.textContent = `${camera ? "Camera blocked or unavailable" : "The scan could not start"} (${err?.name}: ${err?.message})`;
         console.error(err);
       }
     })();

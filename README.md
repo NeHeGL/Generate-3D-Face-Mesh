@@ -30,6 +30,10 @@ Look at the camera and move your head slowly around. The page tracks your face i
 
 ## What's New
 
+### v2.0.1
+
+- **Fixed:** when the scan cannot start, the message now says what failed instead of always blaming the camera.
+
 ### v2.0.0
 
 - **Fixed:** the program no longer keeps running after its window or tab is closed.

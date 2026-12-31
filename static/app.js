@@ -1,4 +1,4 @@
-import { runFaceScan } from "/static/orbit-scan.js?v=25";
+import { runFaceScan } from "/static/orbit-scan.js?v=26";
 import { showMesh } from "/static/viewer.js?v=31";
 import { startHeadTracking } from "/static/head-track.js?v=7";
 
