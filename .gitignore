@@ -7,3 +7,6 @@ build/
 *.spec
 graphify-out/
 mesh-app.log
+.venv-unix/
+# the one build recipe used on every system
+!Generate 3D Face Mesh.spec

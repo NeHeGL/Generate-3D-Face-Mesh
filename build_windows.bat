@@ -1,5 +1,5 @@
 @echo off
-rem build.bat - builds the Release version of Generate 3D Face Mesh: dist\Generate 3D Face Mesh.exe
+rem build_windows.bat - builds the Release version of Generate 3D Face Mesh: dist\Generate 3D Face Mesh.exe
 rem Uses Python 3.11 or newer from the PATH (offers to install Python with winget when it is missing).
 rem The GitHub "Release" workflow runs this same script, then zips the .exe with README.md and app_image.jpg.
 setlocal
@@ -39,7 +39,7 @@ echo Installing the build requirements...
 if errorlevel 1 goto :fail
 
 echo Building dist\Generate 3D Face Mesh.exe...
-"%PY%" -m PyInstaller --onefile --windowed --name "Generate 3D Face Mesh" --icon icon.ico --add-data "static;static" --collect-submodules uvicorn run.py --noconfirm --clean
+"%PY%" -m PyInstaller "Generate 3D Face Mesh.spec" --noconfirm --clean
 if errorlevel 1 goto :fail
 
 echo.
