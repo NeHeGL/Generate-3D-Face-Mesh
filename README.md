@@ -1,23 +1,10 @@
 # Generate 3D Face Mesh
 
-**Runs on Windows, Linux and macOS.** The release download is for Windows; on Linux and macOS, build from source with `build_linux.sh` or `build_mac.sh`. macOS is untested.
+**Runs on Windows, Linux and macOS.** The release download is for Windows; on Linux and macOS, run `sh setup.sh` from the source. macOS is untested.
 
-## Easy setup (from the source code)
+## Setup (from the source code)
 
-Download the source (**Code**, then **Download ZIP**) and unzip it. Then:
-
-- **Windows:** double-click `setup.bat`.
-- **Linux and macOS:** run `sh setup.sh`.
-
-A small window offers **Start app**, **Start web**, **Build single program**, **Add shortcuts** and **Install / repair**. It installs what is needed, and asks before installing Python or other tools.
-
-**2026 Jeff Molofee (NeHe)**
-
-A small local app that builds a 3D mesh of your face from your webcam, and exports it as an OBJ model. Everything runs on your machine: no cloud, no account, no internet needed.
-
-<p align="center">
-  <img src="app_image.jpg" alt="Generate 3D Face Mesh screenshot" width="100%">
-</p>
+Run `setup.bat` (Windows) or `sh setup.sh` (Linux, macOS). It prepares everything the first time, then lets you **start the app**, **start the web page** or **build an .exe**.
 
 ## How it works
 
@@ -48,15 +35,6 @@ Look at the camera and move your head slowly around. The page tracks your face i
 
 **Release (Windows):** download the zip from [Releases](../../releases), extract it and run `Generate 3D Face Mesh.exe`. No installation required.
 
-**From source:** double-click `setup.bat` (Windows) or run `sh setup.sh` (Linux, macOS), then press **Start app** (own window) or **Start web** (browser tab). The first start installs the few packages in `requirements.txt` (needs Python 3.11+).
-
-**Manual install (any platform):**
-```bash
-pip install -r requirements.txt
-python run.py          # own window
-python run.py web      # browser tab
-```
-
 The app listens on `http://localhost:8780`. It stops by itself a few seconds after you close its window (or its last browser tab).
 
 ## Where your scans go
@@ -80,23 +58,6 @@ Everything for a person goes in `output/<name>/` (next to the .exe when using th
 | `static/` | the web page: scan screen, face tracking and 3D viewer (MediaPipe bundled) |
 | `setup.bat` / `setup.sh` | setup menu: install, start, build, shortcuts |
 | `requirements.txt` | Python dependencies |
-
-## Building from source
-
-Run **`build_windows.bat`** (double-click it, or run it from a command prompt in this folder). It needs Python 3.11 or newer on the PATH; it sets up a local `.venv`, installs the requirements and PyInstaller, and builds `dist\Generate 3D Face Mesh.exe`.
-
-Releases are made the same way: the GitHub **Release** workflow (`.github/workflows/release.yml`, run from the Actions tab with a version such as `v1.2.3`) runs `build_windows.bat`, then publishes `Generate-3D-Face-Mesh-vX.Y.Z-windows-x64.zip` holding the program, `README.md`, `LICENSE` and `app_image.jpg`.
-
-## Building on Linux and macOS
-
-```bash
-sh build_linux.sh   # Linux
-sh build_mac.sh     # macOS
-```
-
-On Ubuntu, Debian and Mint the Linux scripts install the system packages they need (`sudo` asks for your password).
-
-Needs Python 3.11+ with venv (Debian/Ubuntu: `sudo apt install python3-venv`). The program is written to `dist/`. Windows, Linux and macOS build files are included, but only Windows has been tested thoroughly. The release download is for Windows. On a Mac, get Python from Homebrew (`brew install python@3.12`).
 
 ## License
 
