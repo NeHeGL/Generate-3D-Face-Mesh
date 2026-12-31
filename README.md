@@ -1,10 +1,10 @@
 # Generate 3D Face Mesh
 
-**Runs on Windows, Linux and macOS.** The release download is for Windows; on Linux and macOS, run `sh setup.sh` from the source. macOS is untested.
+**Runs on Windows, Mac and Linux.** Ready-made downloads for each are on the [Releases page](https://github.com/NeHeGL/Generate-3D-Face-Mesh/releases/latest). The Mac version hasn't been tried on a real Mac: if you have one, please test it and open an issue.
 
 ## Setup (from the source code)
 
-To build the Linux and Mac version, download the source code first: **Code**, then **Download ZIP** (or `git clone`). The release download is only the Windows program.
+You only need this if you'd rather build it yourself: download the source code (**Code**, then **Download ZIP**, or `git clone`).
 
 Run `setup.bat` (Windows) or `sh setup.sh` (Linux, macOS). It prepares everything the first time, then lets you **start the app**, **start the web page** or **build an .exe**.
 
@@ -31,7 +31,7 @@ Look at the camera and move your head slowly around. The page tracks your face i
 ### v2.0.0
 
 - **Fixed:** the program no longer keeps running after its window or tab is closed.
-- **Added:** build scripts for Linux and macOS (only Windows has been tested thoroughly).
+- **Added:** Linux and Mac support.
 
 ## Running it
 
