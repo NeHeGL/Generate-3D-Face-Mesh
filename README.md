@@ -2,6 +2,15 @@
 
 **Runs on Windows, Linux and macOS.** The release download is for Windows; on Linux and macOS, build from source with `build_linux.sh` or `build_mac.sh`. macOS is untested.
 
+## Easy setup (from the source code)
+
+Download the source (**Code**, then **Download ZIP**) and unzip it. Then:
+
+- **Windows:** double-click `setup.bat`.
+- **Linux and macOS:** run `sh setup.sh`.
+
+A small window offers **Start app**, **Start web**, **Build single program**, **Add shortcuts** and **Install / repair**. It installs what is needed, and asks before installing Python or other tools.
+
 **2026 Jeff Molofee (NeHe)**
 
 A small local app that builds a 3D mesh of your face from your webcam, and exports it as an OBJ model. Everything runs on your machine: no cloud, no account, no internet needed.
@@ -43,7 +52,7 @@ Look at the camera and move your head slowly around. The page tracks your face i
 
 **Release (Windows):** download the zip from [Releases](../../releases), extract it and run `Generate 3D Face Mesh.exe`. No installation required.
 
-**From source (Windows):** double-click `Start Generate 3D Mesh App.bat` (own window) or `Start Generate 3D Mesh Web.bat` (browser tab). The first run creates a Python environment and installs the few packages in `requirements.txt` (needs Python 3.10+).
+**From source:** double-click `setup.bat` (Windows) or run `sh setup.sh` (Linux, macOS), then press **Start app** (own window) or **Start web** (browser tab). The first start installs the few packages in `requirements.txt` (needs Python 3.11+).
 
 **Manual install (any platform):**
 ```bash
@@ -73,7 +82,7 @@ Everything for a person goes in `output/<name>/` (next to the .exe when using th
 | `run.py` | starts the local server and opens the window |
 | `app/` | the server: scan saving, skin blending and OBJ export |
 | `static/` | the web page: scan screen, face tracking and 3D viewer (MediaPipe bundled) |
-| `Start Generate 3D Mesh App.bat` / `Web.bat` | Windows launchers (set up `.venv` on first run) |
+| `setup.bat` / `setup.sh` | setup menu: install, start, build, shortcuts |
 | `requirements.txt` | Python dependencies |
 
 ## Building from source
