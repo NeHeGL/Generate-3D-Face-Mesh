@@ -1,5 +1,7 @@
 # Generate 3D Face Mesh
 
+**Runs on Windows, Linux and macOS.** The release download is for Windows; on Linux and macOS, build from source with `build_linux.sh` or `build_mac.sh`. macOS is untested.
+
 **2026 Jeff Molofee (NeHe)**
 
 A small local app that builds a 3D mesh of your face from your webcam, and exports it as an OBJ model. Everything runs on your machine: no cloud, no account, no internet needed.
